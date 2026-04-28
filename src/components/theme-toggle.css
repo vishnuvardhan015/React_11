@@ -1,0 +1,33 @@
+/* DOCKIT THEME TOGGLE BUTTON */
+.theme-toggle-dockit {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 999px;
+  padding: 4px;
+  cursor: pointer;
+  box-shadow: none;
+  transition: border-color 0.2s ease;
+}
+
+.theme-toggle-dockit:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.theme-toggle-dockit .icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: #71717a;
+  transition: all 0.2s ease;
+}
+
+.theme-toggle-dockit .icon-container.active {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}

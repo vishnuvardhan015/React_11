@@ -1,0 +1,262 @@
+/* ============================================================
+   LAYOUT.CSS — Hamburger, Mobile Menu, Nav, Glassmorphism
+   ============================================================ */
+
+/* ---- Brand ---- */
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand-link:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.brand-logo {
+  height: 38px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+  object-position: left center;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+/* ---- Desktop nav ---- */
+.desktop-nav {
+  display: flex;
+}
+
+.nav-link {
+  color: #a1a1aa;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 6px 4px;
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #a855f7, #ec4899);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #fff;
+}
+
+.nav-link:hover::after,
+.nav-link--active::after {
+  width: 100%;
+}
+
+.nav-link--active {
+  color: #fff;
+}
+
+/* ---- Header scrolled state ---- */
+.site-header--scrolled {
+  background: rgba(5, 5, 10, 0.92) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 2px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ---- Hamburger button ---- */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+  z-index: 60;
+}
+
+.hamburger:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.hamburger__bar {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease, width 0.3s ease;
+  transform-origin: center;
+}
+
+/* Animated X state */
+.hamburger--open .hamburger__bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger--open .hamburger__bar:nth-child(2) {
+  opacity: 0;
+  width: 0;
+}
+
+.hamburger--open .hamburger__bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---- Mobile overlay menu ---- */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 49;
+  background: rgba(5, 5, 10, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  padding-top: 80px; /* below header */
+  overflow-y: auto;
+}
+
+.mobile-menu--open {
+  transform: translateX(0);
+}
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 40px 24px 60px;
+}
+
+.mobile-nav__link {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+  padding: 16px 24px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #a1a1aa;
+  text-decoration: none;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.mobile-nav__link:hover,
+.mobile-nav__link--active {
+  color: #fff;
+  background: rgba(168, 85, 247, 0.1);
+  border-color: rgba(168, 85, 247, 0.25);
+}
+
+.mobile-nav__cta {
+  margin-top: 16px;
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+  padding: 16px 24px;
+  font-size: 1.1rem;
+}
+
+/* ---- Responsive: show hamburger on mobile ---- */
+@media (max-width: 768px) {
+  .desktop-nav {
+    display: none !important;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+}
+
+/* ============================================================
+   KEYFRAME ANIMATIONS
+   ============================================================ */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(168, 85, 247, 0.2); }
+  50%       { box-shadow: 0 0 40px rgba(168, 85, 247, 0.45); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.8; }
+}
+
+/* Glass nav refinement */
+.brand-link {
+  gap: 12px;
+}
+
+.brand-link:hover .brand-logo {
+  transform: scale(1.02);
+}
+
+.nav-link {
+  margin: 0 2px;
+}
+
+.hamburger {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.hamburger:hover {
+  background: linear-gradient(135deg, rgba(103, 232, 249, 0.12), rgba(244, 114, 182, 0.14));
+}
+
+.hamburger__bar {
+  width: 18px;
+  background: linear-gradient(90deg, #ffffff, #c9f5ff);
+}
+
+.mobile-nav__cta {
+  margin-top: 20px;
+}
